@@ -20,9 +20,9 @@ After installing VSCode on the machine, launch it using any launch method. On th
 In my local development environment I am happy to implement access from my laptop to my development machine without password. The security implications are for you to decide. I find this makes development process smoother. Without this step, VSCode will ask for password on each connection (start of session) to the remote host.
 
  - Within Linux container terminal:
- - ssh-keygen -t rsa -b 4096 -C "your_email@domain.com"
+ - `ssh-keygen -t rsa -b 4096 -C "your_email@domain.com"`
  - Accept defaults and press enter if asked for password / passcode
- - ssh-copy-id remote_username@server_ip_address
+ - `ssh-copy-id remote_username@server_ip_address`
  - You will need to enter the password for the remote host
 
 4. Connect to remote host (Raspberry Pi)
@@ -67,11 +67,11 @@ At the time of writing (and for some considerable time prevous) the default conf
   - On the machine being used for development, e.g. remote ssh host (my Raspberry Pi 400):
   - Edit ~/.platformio/platforms/ststm32/platform.json
     - Find the "packages" stanza
-    - Change upper version limit, e.g. "version": ">=1.60301.0,<1.120000.0",
-    - Add "~1.110301" as an option to "optionalVersions"
+    - Change upper version limit, e.g. `"version": ">=1.60301.0,<1.120000.0",`
+    - Add `"~1.110301"` as an option to "optionalVersions"
   - Edit ~/.platformio/platforms/ststm32/platform.py
     - Find the test: if "arduino" in framework:
-    - Change the default self.packages["toolchain-gccarmnoneeabi"]["version"] = "~1.100301.220327"
+    - Change the default self.packages["toolchain-gccarmnoneeabi"]`["version"] = "~1.100301.220327"`
 
 Note: These changes relate to the current PlatformIO configurations and the currently working toolchain available from PlatformIO. It is likely that updates to the plugin may change these values requiring manual intervention to reapply these changes. It is plausible (let's hope probable) that the original issue is resolved upstream and that these fixes are unrequired - let's hope!
 
@@ -194,9 +194,11 @@ build_flags =
 
 To present the device as a USB HID (keyboard & mouse) add the following to the platform.ini file:
 
+```
 build_flags =
     -D PIO_FRAMEWORK_ARDUINO_ENABLE_HID
     -D USBCON
+```
 
 Then instantiate a keyboard class object in the script, e.g.
 
