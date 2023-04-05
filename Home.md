@@ -1,0 +1,1 @@
+This wiki stores general interest pages about stuff that I need to remember or think others may benefit from seeing.
