@@ -210,8 +210,7 @@ USB MIDI is not supported by the standard STM32 libraries but Roger Clark's fram
 
 board_build.core = maple
 
-This allows use of the USB Composite driver that allows multiple USB interfaces to be implemented simultaneously sharing the same USB port. Add this to the source code:
-
+This allows use of the USB Composite driver that allows multiple USB interfaces to be implemented simultaneously sharing the same USB port. Add this to the source code:```
 #include <USBComposite.h>
 USBMIDI midi;
 
@@ -220,4 +219,4 @@ void setup() {
   midi.begin();
   while (!USBComposite);
 }
-
+```
