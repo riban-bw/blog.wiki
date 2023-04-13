@@ -123,6 +123,16 @@ The udev rules should configure the machine for various devices that PlatformIO 
   - Click the right arrow button in the bottom toolbar or F1 search "PlatformIO:Upload" or Ctrl + Alt + U
   - The firmware should transfer to the STM32 then it should enter run mode
 
+Many Blue Pill boards use a clone chip CS32F103C8T6 even though they show STM32F103C8 on the chip. (Cheeky!) STLINK expects to see a the correct id and fails to flash with this error (or similar):
+```
+Warn : UNEXPECTED idcode: 0x2ba01477
+Error: expected 1 of 1: 0x1ba01477
+```
+This can be resolved by adding configuration to platform.ini:
+```
+upload_flags = -c set CPUTAPID 0x2ba01477
+```
+
 ### 9.2 Serial
 
 The STM32 has a builtin first-stage bootloader that supports uploading firmware over one of its serial ports. This requires the BOOT0 jumper to be set to 1 then the board to be reset which puts it into firmware upload (via serial) mode. An application called stm32flash can upload an image to the sTM32 when it is in this mode. stm32flash can also control GPI pins which can allow us to prepare the module for upload and reset after upload.
