@@ -1,4 +1,6 @@
 This wiki stores general interest pages about stuff that I need to remember or think others may benefit from seeing.
 
-- 2023-04-05 [STM32 development](https://github.com/riban-bw/blog/wiki/STM32--development-on-PlatformIO-in-VSCode-on-64-bi-ARM)
-- 2023-04-19 [ESP8288 development](https://github.com/riban-bw/blog/wiki/ESP8266-OTA-and-PlatformIO)
+|Date|Subject
+|----|-------|
+|2023-04-05|[STM32 development](https://github.com/riban-bw/blog/wiki/STM32--development-on-PlatformIO-in-VSCode-on-64-bi-ARM)|
+|2023-04-19|[ESP8288 development](https://github.com/riban-bw/blog/wiki/ESP8266-OTA-and-PlatformIO)|
