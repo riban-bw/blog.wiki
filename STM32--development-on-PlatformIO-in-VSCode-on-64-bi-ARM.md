@@ -133,6 +133,12 @@ This can be resolved by adding configuration to platform.ini:
 upload_flags = -c set CPUTAPID 0x2ba01477
 ```
 
+PlaformIO uses openocd to interface with ST-LINK. This provides firmware upload, debug, etc. To manually upload a firmware with openocd:
+
+- Enable flash mode, e.g. press and hold reset button
+- `openocd -f interface/stlink.cfg -f target/stm32f1x.cfg -c "program firmware.bin reset exit 0x08000000"`
+- Disable flash mode, e.g. release reset button
+
 ### 9.2 Serial
 
 The STM32 has a builtin first-stage bootloader that supports uploading firmware over one of its serial ports. This requires the BOOT0 jumper to be set to 1 then the board to be reset which puts it into firmware upload (via serial) mode. An application called stm32flash can upload an image to the sTM32 when it is in this mode. stm32flash can also control GPI pins which can allow us to prepare the module for upload and reset after upload.
