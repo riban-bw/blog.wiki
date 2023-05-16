@@ -52,7 +52,7 @@ PlatformIO is a framework for developing firmware for embedded devices such as m
 PlatformIO has a "Home" page that provides access to its features. This is an embedded web page which by default is served to localhost IP address 127.0.0.1. Because we are running VSCode remotely this points to the wrong host.
 
   - Within VSCode:
-  - Access settings, e.g. F1
+  - Access settings, e.g. ctrl+comma
   - Search for "platformio-ide:pio home server http host"
   - This should show "127.0.0.1"
   - Enter the hostname or ip address of the remote machine, e.g. rpi400
