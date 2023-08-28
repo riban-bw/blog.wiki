@@ -67,11 +67,11 @@ At the time of writing (and for some considerable time prevous) the default conf
   - On the machine being used for development, e.g. remote ssh host (my Raspberry Pi 400):
   - Edit ~/.platformio/platforms/ststm32/platform.json
     - Find the "packages" stanza
-    - Change upper version limit, e.g. `"version": ">=1.60301.0,<1.120000.0",`
-    - Add `"~1.110301"` as an option to "optionalVersions"
+    - Change upper version limit, e.g. `"version": ">=1.60301.0,<1.130000.0",`
+    - Add `"~1.120201.0"` as an option to "optionalVersions"
   - Edit ~/.platformio/platforms/ststm32/platform.py
     - Find the test: if "arduino" in framework:
-    - Change the default self.packages["toolchain-gccarmnoneeabi"]`["version"] = "~1.100301.220327"`
+    - Comment out the default `#self.packages["toolchain-gccarmnoneeabi"]["version"] = "~1.100301.0"`
 
 Note: These changes relate to the current PlatformIO configurations and the currently working toolchain available from PlatformIO. It is likely that updates to the plugin may change these values requiring manual intervention to reapply these changes. It is plausible (let's hope probable) that the original issue is resolved upstream and that these fixes are unrequired - let's hope!
 
