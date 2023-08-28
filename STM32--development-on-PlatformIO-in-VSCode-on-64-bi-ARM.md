@@ -179,7 +179,7 @@ If a USB serial port is plugged into the Raspberry Pi then PlatformIO may not be
 
 ### 9.3 I2C
 
-stm32flash (described above) also supports flashing to an I2C peripheral.
+stm32flash (described above) also supports flashing to an I2C peripheral but STM32F103 does not support I2C upload in its primary bootloader. It is possible to write a second stage bootloader that supports the I2C upload protocol as described by [AN3078](https://www.st.com/resource/en/application_note/an3078-stm32-inapplication-programming-over-the-ic-bus-stmicroelectronics.pdf) but I haven't yet found anyone who has written such a bootloader - maybe I need to do it myself...
     TODO
 
 ### 9.4 Maple Bootloader
@@ -240,3 +240,22 @@ void setup() {
   while (!USBComposite);
 }
 ```
+
+## 11 Debugging
+
+It is possible to debug code running on the board but the default debug configuration does not like clone chips with the alternative CPUTAPID. To enable debugging, add these lines to the [env] section of platform.ini:
+
+```
+[env]
+debug_tool = stlink
+
+debug_server =
+  ${sysenv.HOME}/.platformio/packages/tool-openocd/bin/openocd
+  -f interface/stlink.cfg
+  -c "transport select hla_swd"
+  -c "set CPUTAPID 0x2ba01477"
+  -f target/stm32f1x.cfg
+  -c "reset_config none" 
+```
+
+Sometimes running the debugger fails until a normal (release) build is run after which it seems to work.
