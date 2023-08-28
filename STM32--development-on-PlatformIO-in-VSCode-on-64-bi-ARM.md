@@ -241,7 +241,7 @@ void setup() {
 }
 ```
 
-## 11 Debugging
+## 11. Debugging
 
 It is possible to debug code running on the board but the default debug configuration does not like clone chips with the alternative CPUTAPID. To enable debugging, add these lines to the [env] section of platform.ini:
 
