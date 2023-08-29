@@ -62,6 +62,8 @@ PlatformIO has a "Home" page that provides access to its features. This is an em
 
 ## 7. Fix STM32 framework
 
+**This is no longer required.** As of 2023-08-29, the default PlatformIO config seems to have been updated to use toolchain toolchain-gccarmnoneeabi @ 1.100301.220327 (10.3.1) which works fine on Linux aarch64. The following is left for historical interest and incase they stuff up again...
+
 At the time of writing (and for some considerable time prevous) the default configuration for PlatformIO's STM32 framework is not working on 64-bit ARM. The issue is that it expects to use a version of the STM32 toolchain that is not availble for 64-bit ARM. At the time of writing, PlatformIO expects version 1.90201. The version available for 64-bit ARM is 1.100301. There are two places this information is located. A configuration and oddly, also hardcoded into a Python script.
 
   - On the machine being used for development, e.g. remote ssh host (my Raspberry Pi 400):
@@ -75,7 +77,7 @@ At the time of writing (and for some considerable time prevous) the default conf
 
 Note: These changes relate to the current PlatformIO configurations and the currently working toolchain available from PlatformIO. It is likely that updates to the plugin may change these values requiring manual intervention to reapply these changes. It is plausible (let's hope probable) that the original issue is resolved upstream and that these fixes are unrequired - let's hope!
 
-The website https://registry.platformio.org/tools/platformio/toolchain-gccarmnoneeabi/installation shows information about this toolchain. On the right is a link to the versions and indication of the lateset version. Clicking on a version and then the compatibility tab will show if it works with your platform. 
+The website https://registry.platformio.org/tools/platformio/toolchain-gccarmnoneeabi/installation shows information about this toolchain. On the right is a link to the versions and indication of the lateset version. Clicking on a version and then the compatibility tab will show if it works with your platform.
 
 ## 8. Test building
 
