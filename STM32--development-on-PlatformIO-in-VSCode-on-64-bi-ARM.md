@@ -178,7 +178,7 @@ If a USB serial port is plugged into the Raspberry Pi then PlatformIO may not be
 stm32flash (described above) also supports flashing to an I2C peripheral but STM32F103 does not support I2C upload in its primary bootloader. It is possible to write a second stage bootloader that supports the I2C upload protocol as described by [AN3078](https://www.st.com/resource/en/application_note/an3078-stm32-inapplication-programming-over-the-ic-bus-stmicroelectronics.pdf) but I haven't yet found anyone who has written such a bootloader - maybe I need to do it myself...
     TODO
 
-### 9.4 Maple Bootloader
+### 9.4 Maple Bootloader (DFU)
 
 Maple Leaf produced a range of STM32 based development boards and wrote a second-stage bootloader that presents the STM32 as a USB device and allows control including flashing images. STM32duino-bootloader is a firmware that implements the maple bootloader protocol.
 
@@ -255,3 +255,24 @@ debug_server =
 ```
 
 Sometimes running the debugger fails until a normal (release) build is run after which it seems to work.
+
+## 12. PlatformIO Project Configuration
+
+The PlatformIO project wizard asks for the project name, board type and platform then creates a folder structure (usually) with boilerplate code. It is then up to the developer to add source and header files for their project. They may also add libraries to support it. PlatformIO's handling of this is managed by platformio.ini file in the root of this folder structure. A default configuration for a generic STM32F103C8 board using Arduino framework may look like this:
+
+```
+[env:genericSTM32F103C8]
+platform = ststm32
+board = genericSTM32F103C8
+framework = arduino
+```
+
+`[env:genericSTM32F103C8]` defines a section that acts as a build target. You may select any of these from PlatformIO's build menus, e.g. in vscode, it is shown in the bottom status bar and may be selected to change the target. The content of the section define the behaviour for the target. The content of a section called [env] will be inherited by other sections. You may also select [env] as a target which will build all the child targets sequentially.
+
+`platform` identifies the target's platform. We are using ststm32. You may have different build targets with different platforms, e.g. build the same code for an Arduino Nano. Running the wizard and providing the same project name will add a configuration to the existing project. I am not particularity concerned about that as I target my code at a single platform.
+
+`board` defines the hardware target. This may configure various elements like naming conventions, available features, etc. In this example a generic STM32F103C8 board is targetted which is similar to a Bluepill but the Bluepill has external oscillator crystals enabled (amongst other differences). An STM32F4 processor based board may be used with the same ststm32 platform. I generally work with STM32F1xx boards.
+
+`framework` identifies the firmware framework. In this example it is arduino which implements (most) of the Arduino infrastructure allowing fast, simple programming. An alternative is CMSIS which is a low-level, bare metal framework where you need to configure registers directly. There are others but these two seem the best options for low and higher level development on the STM32F1 series.
+
+There are variants of the frameworks, e.g. adding `board_build.core = maple` to the configuration will tell PlatformIO to use the maple variation of Arduino framework. This uses a different set of libraries with some extra features but some missing and also adds a second stage bootloader that supports the maple DFU (USB) upload mechanism.
