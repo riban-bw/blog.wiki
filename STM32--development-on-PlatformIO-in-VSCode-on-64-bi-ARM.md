@@ -92,7 +92,9 @@ The toolchain should now be installed and working so let's test it.
   - A default (do nothing) main.cpp file is created with empty setup() and loop() functions
   - Click the PlatformIO:Build button (tick on the bottom status bar) or F1 search for "PlatformIO:Build" or Ctrl + Alt + B
   - Project is built (successfully?) and firmware image .pio/build/genericSTM32F103C8/firmware.bin is created
-    
+
+**Note: Do not use spaces in name in PlatformIO wizard. This creates a directory with spaces in its name which the build system does not handle well!**
+
 ## 9. Upload
 
 Having created a firmware we need to transfer it to the STM32 module. There are several ways to accomplish this, most of which are supported by PlatformIO.
