@@ -6,12 +6,13 @@ There are currently (2023-04-05) some configuration issues with PlatformIO that 
 
 The Chromebook provides a Linux Container that runs a Debian based OS. This is used to run VSCode. The Linux Container must be initalised first.
 
-  - Download the ARM 64 version of VSCdoe
-  - Move to a location that the Linux container can access
-  - Open a terminal to the Linux container
-  - Install VSCode, e.g. sudo dpkg -i /mnt/chromeos/MyFiles/Downloads/code_1.77.0-1680084405_arm64.deb 
+  - Download the ARM 64 version of VSCcode
+  - Double click the .deb file in the file browser and follow instructions to install
 
-Or you can just double click the .deb file in the file browser and install it via the GUI.
+If you prefer to install via command line:
+
+  - Open a terminal to the Linux container
+  - Install VSCode, e.g. sudo dpkg -i /mnt/chromeos/MyFiles/Downloads/code_1.77.0-1680084405_arm64.deb
 
 ## 2. Open VSCode
 
