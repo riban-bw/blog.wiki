@@ -11,6 +11,8 @@ The Chromebook provides a Linux Container that runs a Debian based OS. This is u
   - Open a terminal to the Linux container
   - Install VSCode, e.g. sudo dpkg -i /mnt/chromeos/MyFiles/Downloads/code_1.77.0-1680084405_arm64.deb 
 
+Or you can just double click the .deb file in the file browser and install it via the GUI.
+
 ## 2. Open VSCode
 
 After installing VSCode on the machine, launch it using any launch method. On the Chromebook the application becomes available in the search menu. It could also be launched from the command line, e.g. code
