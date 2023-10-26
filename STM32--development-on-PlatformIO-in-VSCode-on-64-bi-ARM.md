@@ -16,7 +16,7 @@ If you prefer to install via command line:
 
 ## 2. Open VSCode
 
-After installing VSCode on the machine, launch it using any launch method. On the Chromebook the application becomes available in the search menu. It could also be launched from the command line, e.g. code
+After installing VSCode on the machine, launch it using any launch method. On the Chromebook the application becomes available in the search menu. It could also be launched from the command line, e.g. `code`
 
 ## 3. Connect via ssh without password
 
