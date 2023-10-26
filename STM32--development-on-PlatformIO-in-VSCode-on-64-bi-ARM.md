@@ -46,6 +46,12 @@ After connecting to the remote host, VSCode server will be installed on the remo
 
 PlatformIO is a framework for developing firmware for embedded devices such as microcontrollers. This guide relates to developing code for the STM32 series of processors, specifically the STM32F103C8 that is used for the "Blue Pill" development board.
 
+If running PlaformIO on the local machine, python3-venv is required due to linux being a virtual environment within ChromeOS. This may not be required when connecting to a remote (proper linux installation) machine.
+
+```
+sudo apt install python3-venv
+```
+
   - Within VSCode:
   - Click on the extensions icon and search for PlatformIO
   - Click the install button and wait for installation to complete
