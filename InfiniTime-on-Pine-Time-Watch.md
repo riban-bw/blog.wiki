@@ -20,7 +20,7 @@ Download [nRF5 SDK](https://developer.nordicsemi.com/nRF5_SDK/nRF5_SDK_v15.x.x/n
 
 ```
 cd build
-cmake -DARM_NONE_EABI_TOOLCHAIN_PATH=~/InfiniTime/gcc-arm-none-eabi-10.3-2021.10 -DNRF5_SDK_PATH=~/InfiniTime/nRF5_SDK_15.3.0_59ac345 -DBUILD_DFU=1 ..
+cmake -DARM_NONE_EABI_TOOLCHAIN_PATH=/home/brian/InfiniTime/gcc-arm-none-eabi-10.3-2021.10 -DNRF5_SDK_PATH=/home/brian/InfiniTime/nRF5_SDK_15.3.0_59ac345 -DBUILD_DFU=1 ..
 make pinetime-mcuboot-app
 ```
 
