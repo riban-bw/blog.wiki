@@ -6,7 +6,7 @@ The Pine Time is a hackable watch by [Pine64](https://www.pine64.org/pinetime/).
 git clone https://github.com/InfiniTimeOrg/InfiniTime.git
 cd InfiniTime
 git submodule update --init
-``
+```
 
 # Installing dependencies
 
