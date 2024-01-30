@@ -148,7 +148,7 @@ PlaformIO uses openocd to interface with ST-LINK. This provides firmware upload,
 
 ### 9.2 Serial
 
-The STM32 has a builtin first-stage bootloader that supports uploading firmware over one of its serial ports. This requires the BOOT0 jumper to be set to 1 then the board to be reset which puts it into firmware upload (via serial) mode. An application called stm32flash can upload an image to the sTM32 when it is in this mode. stm32flash can also control GPI pins which can allow us to prepare the module for upload and reset after upload.
+The STM32 has a builtin first-stage bootloader that supports uploading firmware over one of its serial ports. This requires the BOOT0 jumper to be set to 1 then the board to be reset which puts it into firmware upload (via serial) mode. An application called stm32flash can upload an image to the STM32 when it is in this mode. stm32flash can also control GPI pins which can allow us to prepare the module for upload and reset after upload.
 
 **Configuration**
   - Choose two spare GPI pins for boot mode and reset, e.g. GPI17 & GPI18
