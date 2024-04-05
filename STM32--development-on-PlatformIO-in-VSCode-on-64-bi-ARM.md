@@ -117,7 +117,7 @@ This device is available from our friends in China for a couple of dollars so a 
 **Configuration**
   - Within (remote) development machine terminal:
   - Install ST-Link software: sudo apt install stlink-tools stlink-gui
-  - Install udev rules: curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/system/99-platformio-udev.rules | sudo tee /etc/udev/rules.d/99-platformio-udev.rules
+  - Install udev rules: `curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/system/99-platformio-udev.rules | sudo tee /etc/udev/rules.d/99-platformio-udev.rules`
   - Plug in ST-LINK/V2 to (remote) development machine USB port
   - Connect ST-LINK/V2 to the STM32 board
   - Run stlink-gui which requires you use X forwarding to see the GUI, e.g. ssh -Y <remote-hostname>
