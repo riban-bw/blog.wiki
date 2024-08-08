@@ -189,11 +189,27 @@ If a USB serial port is plugged into the Raspberry Pi then PlatformIO may not be
 stm32flash (described above) also supports flashing to an I2C peripheral but STM32F103 does not support I2C upload in its primary bootloader. It is possible to write a second stage bootloader that supports the I2C upload protocol as described by [AN3078](https://www.st.com/resource/en/application_note/an3078-stm32-inapplication-programming-over-the-ic-bus-stmicroelectronics.pdf) but I haven't yet found anyone who has written such a bootloader - maybe I need to do it myself...
     TODO
 
-### 9.4 Maple Bootloader (DFU)
+### 9.4 USB Maple Bootloader (DFU)
 
-Maple Leaf produced a range of STM32 based development boards and wrote a second-stage bootloader that presents the STM32 as a USB device and allows control including flashing images. STM32duino-bootloader is a firmware that implements the maple bootloader protocol.
+Maple Leaf produced a range of STM32 based development boards and wrote a second-stage bootloader that presents the STM32 as a USB device and allows control including flashing images. STM32duino-bootloader is a firmware that implements the maple bootloader protocol. Using this bootloader it is possible to flash new images to the STM32 using its USB port. Some boards may not work fully, e.g. if they do not have the onboard reset circuitry, you may need to insert USB during the upload process, when the message, "Looking for upload port..." appears.
 
-    TODO
+The STM32 needs the booloader installed. Some have this but most generic Bluepill boards do not.
+
+* Download the bootloader from [here](https://github.com/rogerclarkmelbourne/STM32duino-bootloader/raw/master/bootloader_only_binaries/generic_boot20_pc13.bin)
+* Use ST-LINK to write to 0x08000000
+* Use these configuration in project's platformio.ini:
+```
+[env:stms32]
+framework = arduino
+platform = ststm32
+board = genericSTM32F103C8
+board_build.core = maple
+upload_protocol = dfu
+```
+
+This should be sufficient to upload from PlatformIO in VSCode to the STM32 board. Note that this uses the generic STM32 pin names but the Roger Clark (Maple) framework which supports Composite USB in the target code.
+
+Note: The USB devices are not presented correctly to Chomebook Linux subsystem. I made this work by connecting the STM32 board to the USB port of a Raspberry Pi and using VSCode+PlatformIO over ssh from the development machine to the Raspberry Pi.
 
 ### 9.5 HID Bootloader
 
