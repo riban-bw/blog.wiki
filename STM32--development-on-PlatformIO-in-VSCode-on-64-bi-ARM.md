@@ -127,6 +127,7 @@ This device is available from our friends in China for a couple of dollars so a 
 The udev rules should configure the machine for various devices that PlatformIO supports.
 
 **Flashing**
+  - Connect STM32 to STLink
   - Click the right arrow button in the bottom toolbar or F1 search "PlatformIO:Upload" or Ctrl + Alt + U
   - The firmware should transfer to the STM32 then it should enter run mode
 
@@ -140,7 +141,7 @@ This can be resolved by adding configuration to platform.ini:
 upload_flags = -c set CPUTAPID 0x2ba01477
 ```
 
-PlaformIO uses openocd to interface with ST-LINK. This provides firmware upload, debug, etc. To manually upload a firmware with openocd:
+PlatformIO uses openocd to interface with ST-LINK. This provides firmware upload, debug, etc. To manually upload a firmware with openocd:
 
 - Enable flash mode, e.g. press and hold reset button
 - `openocd -f interface/stlink.cfg -f target/stm32f1x.cfg -c "program firmware.bin reset exit 0x08000000"`
@@ -176,6 +177,7 @@ The -b parameter sets the upload speed. I found 921600 works reliably but you ma
 The -i parameter controls the GPIs. We raise the boot pin (18) then lower and raise the reset pin(-17,17). Commas represent a short delay. Colon divides the pre/post flash actions. After flash we lower the boot pin(-18) then lower and raise the reset pin(-17,17). 
 
 **Flashing**
+  - Connect STM32 to computer via serial port
   - Click the right arrow button in the bottom toolbar or F1 search "PlatformIO:Upload" or Ctrl + Alt + U
   - The firmware should transfer to the STM32 then it should enter run mode    
 
@@ -195,9 +197,11 @@ Maple Leaf produced a range of STM32 based development boards and wrote a second
 
 The STM32 needs the booloader installed. Some have this but most generic Bluepill boards do not.
 
-* Download the bootloader from [here](https://github.com/rogerclarkmelbourne/STM32duino-bootloader/raw/master/bootloader_only_binaries/generic_boot20_pc13.bin)
-* Use ST-LINK to write to 0x08000000
-* Use these configuration in project's platformio.ini:
+**Configuration**
+
+  - Download the bootloader from [here](https://github.com/rogerclarkmelbourne/STM32duino-bootloader/raw/master/bootloader_only_binaries/generic_boot20_pc13.bin)
+  - Use ST-LINK to write to 0x08000000
+  - Use these configuration in project's platformio.ini:
 ```
 [env:stms32]
 framework = arduino
@@ -206,6 +210,11 @@ board = genericSTM32F103C8
 board_build.core = maple
 upload_protocol = dfu
 ```
+
+**Flashing**
+  - Connect STM32 board to computer via USB
+  - Click the right arrow button in the bottom toolbar or F1 search "PlatformIO:Upload" or Ctrl + Alt + U
+  - The firmware should transfer to the STM32 then it should enter run mode
 
 This should be sufficient to upload from PlatformIO in VSCode to the STM32 board. Note that this uses the generic STM32 pin names but the Roger Clark (Maple) framework which supports Composite USB in the target code.
 
