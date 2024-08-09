@@ -200,7 +200,7 @@ The STM32 needs the booloader installed. Some have this but most generic Bluepil
 **Configuration**
 
   - Download the bootloader from [here](https://github.com/rogerclarkmelbourne/STM32duino-bootloader/raw/master/bootloader_only_binaries/generic_boot20_pc13.bin)
-  - Use ST-LINK to write to 0x08000000 - it _may _be necessary to move BOOT1 jumper (if the existing code prohibits this action)
+  - Use ST-LINK to write to 0x08000000 - it _may _be necessary to move BOOT1 jumper (if the existing code prohibits this action). This can be done with stlink-gui or the command line tool: `sudo st-flash write <file_to_flash>.bin 0x08000000`
   - Use these configuration in project's platformio.ini:
 ```
 [env:stms32]
